@@ -1,0 +1,105 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.log
+*.tlog
+*.ipch
+*.iobj
+*.ipdb
+*.cache
+*.db
+*.opensdf
+*.sdf
+
+# C++/CLI & C++ build
+*.aps
+*.ncb
+*.sbr
+*.scc
+*.vcxproj.user
+*.vcxproj.filters
+*.VC.db
+*.VC.opendb
+
+# Precompiled headers
+*.pch
+*.gch
+
+# NuGet
+*.nupkg
+# NuGet Packages folder can be ignored if not using package restore
+packages/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Others
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# JetBrains Rider
+.idea/
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# Publish
+publish/
+out/
+
+# Local history for Visual Studio
+.localhistory/
+
+# Ignore DLLs and static libs from C/C++ projects
+*.dll
+*.lib
+*.exp
+
+# Ignore generated files from Windows SDK
+*.tli
+*.tlh
+
+# Ignore generated files from C# projects
+*.exe
+*.dll
+*.pdb
+
+# Ignore backup files
+*~
+
+# Ignore by name
+MyMathLib/Debug/
+MyMathLib/Release/
+Lib2DLL/Debug/
+Lib2DLL/Release/
+UsingDLL/Debug/
+UsingDLL/Release/
