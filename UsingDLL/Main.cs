@@ -1,45 +1,44 @@
 ﻿using System;
+using System.Linq;
 
 namespace UsingDLL
 {
     class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
-            Console.WriteLine("=== C# 通过静态类调用原生 DLL ===\n");
+            Console.WriteLine("=== C# 调用 Lib2DLL.dll 示例 ===\n");
 
-            try
-            {
-                // 测试 1: 简单加法
-                int sum = NativeMethods.AddInt(10, 20);
-                Console.WriteLine($"AddInt(10, 20) = {sum}");
+            // 测试简单整数加法
+            Console.WriteLine("1. AddInt(5, 7) = " + NativeMathLib.AddInt(5, 7));
 
-                // 测试 2: 数组相加
-                int[] a = { 1, 2, 3 };
-                int[] b = { 4, 5, 6 };
-                int[] result = NativeMethods.AddIntArrays(a, b);
-                Console.WriteLine($"AddIntArrays: [{string.Join(", ", result)}]");
+            // 准备数组
+            int[] arrA = { 1, 2, 3, 4 };
+            int[] arrB = { 10, 20, 30, 40 };
 
-                // 测试 3: 向量点积
-                float[] v1 = { 1.0f, 2.0f, 3.0f };
-                float[] v2 = { 4.0f, 5.0f, 6.0f };
-                float dot = NativeMethods.VectorDotProduct(v1, v2);
-                Console.WriteLine($"VectorDotProduct = {dot:F2}");
+            // 方式1：自动封送（黑盒）
+            Console.WriteLine("\n2. 自动封送版本:");
+            var result1 = NativeMathLib.AddIntArrays(arrA, arrB);
+            Console.WriteLine($"   结果: [{string.Join(", ", result1)}]");
 
-                // 测试 4: 字符串格式化
-                string greeting = NativeMethods.FormatGreeting("Alice");
-                Console.WriteLine($"Greeting: {greeting}");
+            // 方式2：手动内存管理（教学重点）
+            Console.WriteLine("\n3. 手动非托管内存版本（教学演示）:");
+            var result2 = NativeMathLib.AddIntArrays_Manual(arrA, arrB);
+            Console.WriteLine($"   结果: [{string.Join(", ", result2)}]");
 
-                // 测试默认名称
-                string defaultGreeting = NativeMethods.FormatGreeting(null);
-                Console.WriteLine($"Default Greeting: {defaultGreeting}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($" 错误: {ex.Message}");
-            }
+            // 验证一致性
+            bool equal = result1.SequenceEqual(result2);
+            Console.WriteLine($"\n✅ 两种方式结果一致: {equal}");
 
-            Console.WriteLine("\n 演示完成！");
+            // 测试点积
+            float[] vec1 = { 1.0f, 2.0f, 3.0f };
+            float[] vec2 = { 4.0f, 5.0f, 6.0f };
+            Console.WriteLine($"\n4. 向量点积: {NativeMathLib.VectorDotProduct(vec1, vec2)}");
+
+            // 测试字符串
+            Console.WriteLine($"\n5. 问候语: \"{NativeMathLib.FormatGreeting("Alice")}\"");
+
+            Console.WriteLine("\n--- 演示结束 ---");
             Console.ReadKey();
         }
     }

@@ -15,8 +15,11 @@ extern "C" {
         return add_int_arrays(arr_a, arr_b, result, len);
     }
 
-    MYLIB_API float vector_dot_product_dll(const float* vec_a, const float* vec_b, int len) {
-        return vector_dot_product(vec_a, vec_b, len);
+    MYLIB_API float vector_dot_product_dll(const float* a, const float* b, int len) {
+        if (!a || !b || len <= 0) return 0.0f;
+        FloatVector va = { a, len };
+        FloatVector vb = { b, len };
+        return vector_dot_product(&va, &vb);
     }
 
     MYLIB_API int format_greeting_dll(const char* name, char* buffer, int buffer_size) {
